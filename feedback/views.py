@@ -12,7 +12,7 @@ from .models import (
 def landing(request: HttpRequest):
     faculties = Faculty.objects.count()
     departments = Department.objects.count()
-    feedbacks = FeedBack.objects.count()
+    feedbacks = sum(d.total_feedbacks for d in Department.objects.all())
 
     top_departments = Department.objects.annotate(
         calculated_rating=Avg(

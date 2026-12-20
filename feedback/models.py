@@ -1,6 +1,8 @@
 from django.db import models
 from django.db.models import Avg, Case, When, Value, FloatField
 
+from .demo import demo_extra
+
 
 class Faculty(models.Model):
     name = models.CharField(max_length=100)
@@ -14,7 +16,7 @@ class Faculty(models.Model):
 
     @property
     def total_feedbacks(self):
-        return FeedBack.objects.filter(department__faculty=self).count()
+        return sum(d.total_feedbacks for d in self.department_set.all())
 
     @property
     def rating(self):
@@ -44,7 +46,7 @@ class Department(models.Model):
 
     @property
     def total_feedbacks(self):
-        return FeedBack.objects.filter(department=self).count()
+        return FeedBack.objects.filter(department=self).count() + demo_extra(self.pk)
 
     @property
     def last_feedback(self):

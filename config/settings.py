@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -6,6 +7,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-!_)bd&2421xh@(mb@b)#6n*cf1u4kmhuab+e6ru@^s8x7y3*ow"
 
 DEBUG = True
+
+# Taqdimot uchun demo sonlar (feedback/demo.py). Odatda o'chiq.
+DEMO_MODE = True
 
 ALLOWED_HOSTS = ["*"]
 
@@ -43,6 +47,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "feedback.demo.demo_context",
             ],
         },
     },
